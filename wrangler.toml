@@ -1,0 +1,19 @@
+# Conector Conta Azul (API v2) · Cloudflare Worker
+# O nome final vira "contaazul-mcp-<cliente>" no deploy.
+name = "contaazul-mcp"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[observability]
+enabled = false
+
+# account_id não fica aqui. Cada cliente publica na própria conta Cloudflare
+# (a conta em que rodou `wrangler login`).
+
+# KV que guarda os tokens do OAuth (chave "oauth": access_token, refresh_token, expiração).
+#
+# O `id` fica de fora DE PROPÓSITO. Sem id, a Cloudflare cria o KV sozinha na
+# conta de quem clicar no botão de deploy e escreve o id certo. Se a gente
+# preenchesse com um placeholder, o deploy quebraria na validação.
+[[kv_namespaces]]
+binding = "TOKENS"

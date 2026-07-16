@@ -1,0 +1,26 @@
+# Variáveis do conector Conta Azul.
+# No fluxo do botão "Deploy to Cloudflare", você cola estes valores no painel
+# da Cloudflare depois que o Worker sobe (Settings > Variables and Secrets),
+# marcando cada um como "Secret". Nunca coloque os valores reais neste arquivo.
+
+# Segredo do caminho da URL. Invente um texto longo e aleatório (32+ caracteres,
+# sem espaços). O do seu gerenciador de senhas serve. É a "senha" do conector.
+MCP_SECRET="cole-aqui-um-texto-aleatorio-longo"
+
+# Client ID do app OAuth. Portal do Desenvolvedor do Conta Azul
+# (developers.contaazul.com): crie um aplicativo e copie o Client ID.
+CONTAAZUL_CLIENT_ID="seu-client-id"
+
+# Client Secret do mesmo app OAuth. Costuma aparecer só na criação do app,
+# então copie na hora e guarde.
+CONTAAZUL_CLIENT_SECRET="seu-client-secret"
+
+# URL de retorno do OAuth. É a URL do seu Worker mais /oauth/callback.
+# Ela só existe depois do deploy, então preencha esta variável por último:
+# pegue a URL do Worker, monte a REDIRECT_URI e cadastre a MESMA URL no app
+# do Conta Azul. Ex.: https://contaazul-mcp-suaagencia.SEU-SUBDOMINIO.workers.dev/oauth/callback
+REDIRECT_URI="https://SEU-WORKER.workers.dev/oauth/callback"
+
+# TOKENS não entra aqui. É um binding de KV (guarda o access_token e o
+# refresh_token do OAuth), declarado no wrangler.toml. No fluxo do botão a
+# Cloudflare cria esse KV sozinha; você não cola id nenhum.
